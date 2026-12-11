@@ -1,0 +1,12 @@
+*.gguf
+*.pkg
+*.bin
+*.prx
+*.elf
+*.self
+*.log
+*.bak*
+kv_cold.bin
+.DS_Store
+Thumbs.db
+__pycache__/
