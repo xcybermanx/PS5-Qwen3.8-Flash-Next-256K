@@ -72,7 +72,7 @@ All runs executed on a single PlayStation 5 Native console (`PPSA99580`) with `-
 
 ## Repository Contents
 
-- [`patches/0043-qsa-nvme-kv-block-lru.patch`](patches/0043-qsa-nvme-kv-block-lru.patch) — Complete 12-file applyable patch rebased onto `cobanov/PS5LM` (`0001`–`0042`), also available directly on the buildable fork branch [`xcybermanx/PS5LM` (`feat/qsa-nvme-kv-256k`)](https://github.com/xcybermanx/PS5LM/tree/feat/qsa-nvme-kv-256k).
+- [`patches/0096-qsa-nvme-kv-block-lru.patch`](patches/0096-qsa-nvme-kv-block-lru.patch) — Complete 11-file applyable patch rebased onto `cobanov/PS5LM` (`0001`–`0042`, v2 with write-back LRU + SSE4.2 HW CRC32C + PR `#161` review fixes), also available directly on the buildable fork branch [`xcybermanx/PS5LM` (`feat/qsa-nvme-kv-256k`)](https://github.com/xcybermanx/PS5LM/tree/feat/qsa-nvme-kv-256k).
 - [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) — Complete measured telemetry across 64K, 96K, 128K, 192K, and 256K context stages.
 - [`docs/LONG_CONTEXT_MEMORY_ENGINE.md`](docs/LONG_CONTEXT_MEMORY_ENGINE.md) — Architecture design report for the Tier-3 NVMe QSA Block-LRU memory engine.
 - [`docs/TG_OPTIMIZATION_AND_MFLASHKV_AUDIT.md`](docs/TG_OPTIMIZATION_AND_MFLASHKV_AUDIT.md) — Deep audit of MFlashKV transferability, the 256K write bottleneck, and realistic TG speed limits (10 / 15 / 20 tok/s verdict).

@@ -13,6 +13,7 @@ struct llama_qsa_nvme_config {
     uint32_t    gpu_block_slots  = 2048;   // 2048 blocks * 4 tokens = 8192 rows/layer
     uint32_t    max_cells        = 262144; // kv_size
     uint32_t    io_threads       = 4;
+    bool        unlink_on_close  = true;   // remove backing file on destruction
     std::string store_path;
 };
 
@@ -39,9 +40,10 @@ public:
     llama_qsa_nvme_kv(const llama_qsa_nvme_kv &) = delete;
     llama_qsa_nvme_kv & operator=(const llama_qsa_nvme_kv &) = delete;
 
-    // Ingest new tokens (written by GPU into scratch host_ptr), resolve selected cells via
-    // LRU + parallel pread, pack unique rows directly into compact GPU HOST_COHERENT pointers,
-    // and populate F16 attention mask [u_view, n_tokens]. Returns true on success; fail-closed on CRC/IO/overflow.
+    // Ingest new tokens (staged by ggml_backend_sched into cached CPU memory), resolve selected
+    // cells via write-back LRU + parallel pread, pack unique rows directly into compact GPU
+    // HOST_COHERENT pointers, and populate F16 attention mask [u_view, n_tokens].
+    // Returns true on success; fail-closed on CRC/IO/overflow.
     bool stage_and_compact(
         uint32_t        qsa_layer_idx,
         uint32_t        n_tokens,
@@ -70,12 +72,15 @@ public:
 
     void invalidate_all();
     void invalidate_cell(uint32_t cell_id);
+    void invalidate_cells(const std::vector<uint32_t> & cells);
     void invalidate_cells_from(uint32_t first_cell);
     void log_stats(const char * tag) const;
 
-    size_t lru_bytes_total() const;
+    size_t   lru_bytes_total() const;
     uint32_t max_blocks_per_layer() const { return max_blocks_; }
     uint64_t crc_errors() const;
+    uint64_t nvme_writes() const;
+    uint64_t nvme_reads() const;
 
 private:
     struct Impl;
